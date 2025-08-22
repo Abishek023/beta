@@ -1,0 +1,676 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenDefend - AI-Powered Open Source Security</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --zepto-red: #FF2D55;
+            --zepto-red-light: #FF5A7C;
+            --zepto-red-dark: #E61C47;
+            --background: #FFFFFF;
+            --text: #1a1a1a;
+            --card-bg: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .btn-primary {
+            background-color: var(--zepto-red);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 45, 85, 0.2);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--zepto-red-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(255, 45, 85, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--zepto-red);
+            border: 2px solid var(--zepto-red);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--zepto-red);
+            color: white;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 45, 85, 0.1);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--zepto-red), var(--zepto-red-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .code-block {
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid var(--zepto-red);
+        }
+        
+        .animated-gradient {
+            background: linear-gradient(90deg, var(--zepto-red), var(--zepto-red-light), var(--zepto-red));
+            background-size: 300% 300%;
+            animation: gradient-animation 3s ease infinite;
+            border-radius: 8px;
+        }
+        
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .scanner-animation {
+            position: relative;
+            height: 60px;
+            margin: 20px 0;
+        }
+        
+        .scanner-line {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: var(--zepto-red);
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 0 10px var(--zepto-red);
+        }
+        
+        .scanner-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--zepto-red);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 0 10px var(--zepto-red);
+            animation: scan 2s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { left: 0; }
+            100% { left: 100%; }
+        }
+        
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--zepto-red);
+        }
+        
+        .nav-link {
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--zepto-red);
+        }
+        
+        footer {
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-gradient-to-br from-red-500 to-pink-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-white"></i>
+                    </div>
+                    <span class="ml-3 text-2xl font-bold text-gray-900">OpenDefend</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#how-it-works" class="nav-link">How It Works</a>
+                    <a href="#pricing" class="nav-link">Pricing</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+                <button class="btn-primary">
+                    <i class="fas fa-rocket mr-2"></i> Get Started
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-4xl lg:text-6xl font-bold mb-6">
+                        AI-Powered <span class="text-red-500">Vulnerability Detection</span> for Open-Source Software
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8">
+                        OpenDefend uses advanced LLMs to automatically detect security vulnerabilities in open-source code, helping developers build safer software.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="btn-primary">
+                            <i class="fas fa-play mr-2"></i> Scan Your Code
+                        </button>
+                        <button class="btn-outline">
+                            <i class="fas fa-video mr-2"></i> Watch Demo
+                        </button>
+                    </div>
+                    <div class="mt-8 flex items-center">
+                        <div class="flex -space-x-2">
+                            <img class="w-10 h-10 rounded-full border-2 border-white" src="https://placehold.co/40x40/3b82f6/ffffff?text=J" alt="User">
+                            <img class="w-10 h-10 rounded-full border-2 border-white" src="https://placehold.co/40x40/ef4444/ffffff?text=A" alt="User">
+                            <img class="w-10 h-10 rounded-full border-2 border-white" src="https://placehold.co/40x40/10b981/ffffff?text=M" alt="User">
+                            <img class="w-10 h-10 rounded-full border-2 border-white" src="https://placehold.co/40x40/f59e0b/ffffff?text=S" alt="User">
+                        </div>
+                        <p class="ml-4 text-gray-600"><strong>1,200+</strong> developers already secured their code</p>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="card">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-lg">Security Scan Results</h3>
+                            <span class="text-sm bg-green-100 text-green-800 px-3 py-1 rounded-full">Secure</span>
+                        </div>
+                        <div class="scanner-animation">
+                            <div class="scanner-line"></div>
+                            <div class="scanner-dot"></div>
+                        </div>
+                        <div class="mt-4 space-y-3">
+                            <div class="flex justify-between">
+                                <span>SQL Injection</span>
+                                <span class="text-green-600"><i class="fas fa-check"></i> None found</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Cross-Site Scripting</span>
+                                <span class="text-green-600"><i class="fas fa-check"></i> None found</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Authentication Issues</span>
+                                <span class="text-green-600"><i class="fas fa-check"></i> None found</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Dependency Vulnerabilities</span>
+                                <span class="text-green-600"><i class="fas fa-check"></i> None found</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="stats-number">99.8%</div>
+                    <h3 class="text-xl font-bold mb-2">Accuracy Rate</h3>
+                    <p class="text-gray-600">Our LLM-powered detection system identifies vulnerabilities with industry-leading precision</p>
+                </div>
+                <div class="text-center">
+                    <div class="stats-number">500K+</div>
+                    <h3 class="text-xl font-bold mb-2">Packages Scanned</h3>
+                    <p class="text-gray-600">OpenDefend has analyzed over half a million open-source packages worldwide</p>
+                </div>
+                <div class="text-center">
+                    <div class="stats-number">3s</div>
+                    <h3 class="text-xl font-bold mb-2">Average Scan Time</h3>
+                    <p class="text-gray-600">Get comprehensive security analysis faster than ever before</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-4">Powerful Features</h2>
+                <p class="text-xl text-gray-600">Cutting-edge technology to keep your open-source projects secure</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card feature-card">
+                    <div class="feature-icon mb-4">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">LLM-Powered Analysis</h3>
+                    <p class="text-gray-600">Our advanced Large Language Models understand code context and detect vulnerabilities that traditional scanners miss.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon mb-4">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Lightning Fast</h3>
+                    <p class="text-gray-600">Scan entire repositories in seconds, not hours. Get instant feedback without slowing down your development workflow.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon mb-4">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">CI/CD Integration</h3>
+                    <p class="text-gray-600">Seamlessly integrate with GitHub, GitLab, Bitbucket, and Jenkins to automate security checks in your pipeline.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon mb-4">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Comprehensive Reports</h3>
+                    <p class="text-gray-600">Detailed vulnerability reports with severity ratings, affected files, and actionable remediation steps.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon mb-4">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Real-time Monitoring</h3>
+                    <p class="text-gray-600">Continuous monitoring for new vulnerabilities in your dependencies and codebase.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon mb-4">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Community Intelligence</h3>
+                    <p class="text-gray-600">Leverage insights from millions of scanned projects to identify emerging threats and patterns.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-4">How OpenDefend Works</h2>
+                <p class="text-xl text-gray-600">Three simple steps to secure your open-source software</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <div class="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center text-white font-bold">1</div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Connect Your Repository</h3>
+                    <p class="text-gray-600 mb-4">Link your GitHub, GitLab, or Bitbucket account to get started. No installation required.</p>
+                    <div class="code-block text-sm">
+                        <code>git remote add defend https://opendefend.ai/your-repo</code>
+                    </div>
+                </div>
+                <div class="card text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <div class="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center text-white font-bold">2</div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Automatic Scanning</h3>
+                    <p class="text-gray-600 mb-4">Our LLM analyzes your codebase, dependencies, and configuration files for vulnerabilities.</p>
+                    <div class="scanner-animation h-8">
+                        <div class="scanner-line"></div>
+                        <div class="scanner-dot"></div>
+                    </div>
+                </div>
+                <div class="card text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <div class="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center text-white font-bold">3</div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Get Actionable Insights</h3>
+                    <p class="text-gray-600 mb-4">Receive detailed reports with vulnerability details and recommended fixes.</p>
+                    <button class="btn-primary w-full">
+                        <i class="fas fa-download mr-2"></i> Download Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Example Section -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">See It In Action</h2>
+                    <p class="text-xl text-gray-600 mb-6">Our LLM doesn't just look for patterns—it understands code context to detect sophisticated vulnerabilities.</p>
+                    <div class="bg-white p-6 rounded-lg shadow-md border">
+                        <div class="flex items-center mb-4">
+                            <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                            <span class="ml-4 font-mono text-sm">vulnerability-detected.js</span>
+                        </div>
+                        <div class="code-block">
+                            <pre><code>function processUserData(input) {
+    // ⚠️ Vulnerability: Insecure deserialization
+    const userData = JSON.parse(input);
+    
+    // This could execute malicious code
+    if (userData.callback) {
+        userData.callback(); // Potential RCE
+    }
+    
+    return userData;
+}
+
+// OpenDefend detects this pattern and alerts
+// with context-aware analysis
+</code></pre>
+                        </div>
+                        <div class="mt-4 p-3 bg-red-50 border-l-4 border-red-500">
+                            <div class="flex">
+                                <i class="fas fa-exclamation-triangle text-red-500 mt-1 mr-2"></i>
+                                <div>
+                                    <p class="font-medium text-red-800">Critical Vulnerability Detected</p>
+                                    <p class="text-sm text-red-700">Insecure deserialization in processUserData function - Potential Remote Code Execution</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <img src="https://placehold.co/600x400/1e293b/ffffff?text=AI+Security+Analysis" alt="AI Security Analysis" class="rounded-lg shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-4">Simple, Transparent Pricing</h2>
+                <p class="text-xl text-gray-600">Choose the plan that fits your needs</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card">
+                    <div class="text-center mb-6">
+                        <h3 class="text-xl font-bold">Starter</h3>
+                        <div class="text-3xl font-bold my-2">$0 <span class="text-sm font-normal text-gray-500">/month</span></div>
+                        <p class="text-gray-600">Perfect for individual developers and open-source projects</p>
+                    </div>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> 10 repository scans/month</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Basic vulnerability detection</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> GitHub integration</li>
+                        <li class="flex items-center text-gray-400"><i class="fas fa-times mr-2"></i> Advanced reporting</li>
+                        <li class="flex items-center text-gray-400"><i class="fas fa-times mr-2"></i> CI/CD integration</li>
+                    </ul>
+                    <button class="btn-outline w-full">Get Started</button>
+                </div>
+                <div class="card relative" style="border: 2px solid var(--zepto-red);">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-red-500 text-white px-4 py-1 rounded-full text-sm font-medium">Most Popular</span>
+                    </div>
+                    <div class="text-center mb-6">
+                        <h3 class="text-xl font-bold">Pro</h3>
+                        <div class="text-3xl font-bold my-2">$29 <span class="text-sm font-normal text-gray-500">/month</span></div>
+                        <p class="text-gray-600">Ideal for startups and development teams</p>
+                    </div>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Unlimited repository scans</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Advanced LLM-powered detection</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> GitHub, GitLab, Bitbucket</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Detailed vulnerability reports</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> CI/CD pipeline integration</li>
+                    </ul>
+                    <button class="btn-primary w-full">Start Free Trial</button>
+                </div>
+                <div class="card">
+                    <div class="text-center mb-6">
+                        <h3 class="text-xl font-bold">Enterprise</h3>
+                        <div class="text-3xl font-bold my-2">Custom <span class="text-sm font-normal text-gray-500">/month</span></div>
+                        <p class="text-gray-600">For large organizations with specific requirements</p>
+                    </div>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Everything in Pro plan</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> On-premise deployment</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Dedicated support</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Custom integration</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> SLA guarantees</li>
+                    </ul>
+                    <button class="btn-outline w-full">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16">
+        <div class="max-w-5xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <div class="card animated-gradient p-1">
+                <div class="bg-white rounded-lg p-12">
+                    <h2 class="text-3xl lg:text-4xl font-bold mb-6">Ready to Secure Your Open-Source Projects?</h2>
+                    <p class="text-xl text-gray-600 mb-8">Join thousands of developers who trust OpenDefend to protect their code.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button class="btn-primary">
+                            <i class="fas fa-rocket mr-2"></i> Start Free Scan
+                        </button>
+                        <button class="btn-outline">
+                            <i class="fas fa-calendar mr-2"></i> Schedule Demo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">Get In Touch</h2>
+                    <p class="text-xl text-gray-600 mb-8">Have questions about OpenDefend? We'd love to hear from you.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope text-red-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">Email Us</h3>
+                                <p class="text-gray-600">support@opendefend.ai</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-phone text-red-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">Call Us</h3>
+                                <p class="text-gray-600">+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-red-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">Visit Us</h3>
+                                <p class="text-gray-600">123 Tech Street, San Francisco, CA 94107</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <form class="card">
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium mb-2" for="name">Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent" placeholder="Your name">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium mb-2" for="email">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent" placeholder="your.email@example.com">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium mb-2" for="message">Message</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent" placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-full">
+                            <i class="fas fa-paper-plane mr-2"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-red-500 to-pink-600 rounded-lg flex items-center justify-center mr-2">
+                            <i class="fas fa-shield-alt text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold">OpenDefend</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">AI-powered security for open-source software. Detect vulnerabilities faster with advanced LLM technology.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-red-500"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-red-500"><i class="fab fa-github"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-red-500"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-red-500"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Product</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Features</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Pricing</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Documentation</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">API</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Company</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">About</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Blog</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Careers</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Security Guide</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Open Source</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Community</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-red-500">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500">© 2024 OpenDefend. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-500 hover:text-red-500 text-sm">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-red-500 text-sm">Terms of Service</a>
+                    <a href="#" class="text-gray-500 hover:text-red-500 text-sm">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Active nav link highlighting
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Form submission
+        const form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your message! We will get back to you soon.');
+                form.reset();
+            });
+        }
+
+        // Animation for scanner dots
+        const scannerDots = document.querySelectorAll('.scanner-dot');
+        scannerDots.forEach(dot => {
+            const animation = dot.style.animation;
+            dot.style.animation = 'none';
+            setTimeout(() => {
+                dot.style.animation = animation;
+            }, 10);
+        });
+    </script>
+</body>
+</html>
+```
